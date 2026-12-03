@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="googlebot" content="noindex, nofollow, noarchive">
-  <title>منظومة الحضور والغياب - مدرسة الريف الجديد</title>
+  <title>منظومة الحضور والغياب - مدرسة خطوات المستقبل</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
   <style>
@@ -857,9 +857,9 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
 
-  <script>
+    <script>
     const $ = id => document.getElementById(id);
-    let schoolTimeZone = localStorage.getItem('school_time_zone') || 'Africa/Tripoli';
+    let schoolTimeZone = localStorage.getItem('maha_time_zone') || 'Africa/Tripoli';
     const today = () => {
       const parts = new Intl.DateTimeFormat('en-CA', {
         timeZone: schoolTimeZone, year: 'numeric', month: '2-digit', day: '2-digit'
@@ -882,11 +882,11 @@
         return [];
       }
     }
-    let students = readArrayCache('school_students');
-    let records = readArrayCache('school_records');
-    let schoolName = localStorage.getItem('school_name') || 'مدرسة الريف الجديد للتعليم الخاص';
-    let timeStartSetting = localStorage.getItem('school_time_start') || '07:30';
-    let timeLateSetting = localStorage.getItem('school_time_late') || '08:15';
+    let students = readArrayCache('maha_students');
+    let records = readArrayCache('maha_records');
+    let schoolName = localStorage.getItem('maha_name') || 'منظومة الحضور والغياب';
+    let timeStartSetting = localStorage.getItem('maha_time_start') || '07:30';
+    let timeLateSetting = localStorage.getItem('maha_time_late') || '08:15';
 
     let scanner = null;
     let lastScannedId = null;
@@ -956,12 +956,12 @@
 
     function saveLocalCache() {
       records = dedupeAttendance(records);
-      localStorage.setItem('school_students', JSON.stringify(students));
-      localStorage.setItem('school_records', JSON.stringify(records));
-      localStorage.setItem('school_name', schoolName);
-      localStorage.setItem('school_time_start', timeStartSetting);
-      localStorage.setItem('school_time_late', timeLateSetting);
-      localStorage.setItem('school_time_zone', schoolTimeZone);
+      localStorage.setItem('maha_students', JSON.stringify(students));
+      localStorage.setItem('maha_records', JSON.stringify(records));
+      localStorage.setItem('maha_name', schoolName);
+      localStorage.setItem('maha_time_start', timeStartSetting);
+      localStorage.setItem('maha_time_late', timeLateSetting);
+      localStorage.setItem('maha_time_zone', schoolTimeZone);
     }
 
     function esc(s) {
@@ -1947,14 +1947,14 @@
       getFirestore, collection, doc, setDoc, deleteDoc, writeBatch, onSnapshot, getDocs, query, where
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyDecrVImozMeXnPVXw-fdcOwfPis1EfTfI",
-      authDomain: "alreef-attendance.firebaseapp.com",
-      projectId: "alreef-attendance",
-      storageBucket: "alreef-attendance.firebasestorage.app",
-      messagingSenderId: "485197076593",
-      appId: "1:485197076593:web:509717464e4406f9ece3d0",
-      measurementId: "G-3X89NPZR18"
+        const firebaseConfig = {
+      apiKey: "AIzaSyAMXgBzg9R1TJWeng-qqTfdsn_X56LChXA",
+      authDomain: "students-qr-maha.firebaseapp.com",
+      projectId: "students-qr-maha",
+      storageBucket: "students-qr-maha.firebasestorage.app",
+      messagingSenderId: "1014994111038",
+      appId: "1:1014994111038:web:ef3f26af4c608e0469df6f",
+      measurementId: "G-ME59NMN3NW"
     };
 
     const ADMIN_ACCESS_KEY = "REEF_CTRL_2026";
@@ -1962,16 +1962,15 @@
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
+    const studentsCol = collection(db, "maha_students");
+    const recordsCol  = collection(db, "maha_records");
+    const metaDoc     = doc(db, "maha_meta", "config");
+    const devicesCol  = collection(db, "maha_control_devices");
 
-    const studentsCol = collection(db, "alreef_students");
-    const recordsCol  = collection(db, "alreef_records");
-    const metaDoc     = doc(db, "alreef_meta", "config");
-    const devicesCol  = collection(db, "alreef_control_devices");
-
-    let deviceId = localStorage.getItem("alreef_device_id");
+    let deviceId = localStorage.getItem("maha_device_id");
     if (!deviceId) {
       deviceId = "DEV-" + Math.random().toString(36).slice(2, 10).toUpperCase();
-      localStorage.setItem("alreef_device_id", deviceId);
+      localStorage.setItem("maha_device_id", deviceId);
     }
 
     const urlParams = new URLSearchParams(window.location.search);
@@ -1979,9 +1978,9 @@
     const keyFromUrl = urlParams.get("admin");
 
     let canControl = hasAdminParam
-      ? (keyFromUrl === ADMIN_ACCESS_KEY && localStorage.getItem("alreef_can_control") === "true")
+      ? (keyFromUrl === ADMIN_ACCESS_KEY && localStorage.getItem("maha_can_control") === "true")
       : false;
-    localStorage.setItem("alreef_can_control", String(canControl));
+    localStorage.setItem("maha_can_control", String(canControl));
 
     let approvedDevices = [];
 
@@ -2000,14 +1999,13 @@
         badge.innerHTML = `<i class="fa-solid fa-eye"></i> مشاهدة فقط`;
       }
     }
-
     async function removeApprovedDevice(targetDeviceId) {
       if (!canControl) return;
       if (!confirm(`هل تريدين إزالة الجهاز (${targetDeviceId}) من قائمة التحكّم؟`)) return;
       await deleteDoc(doc(devicesCol, targetDeviceId));
       if (targetDeviceId === deviceId) {
         canControl = false;
-        localStorage.setItem("alreef_can_control", "false");
+        localStorage.setItem("maha_can_control", "false");
       }
       renderRoleBadge();
       if (typeof refreshCurrentView === "function") refreshCurrentView();
@@ -2023,7 +2021,6 @@
         listEl.innerHTML = '<div class="text-muted">لا توجد أجهزة مسجّلة للتحكّم حالياً.</div>';
         return;
       }
-
       listEl.innerHTML = `
         <div class="table-responsive">
           <table class="table table-sm table-bordered align-middle mb-0">
@@ -2060,7 +2057,7 @@
       if (!hasAdminParam) return;
       if (keyFromUrl !== ADMIN_ACCESS_KEY) {
         canControl = false;
-        localStorage.setItem("alreef_can_control", "false");
+        localStorage.setItem("maha_can_control", "false");
         renderRoleBadge();
         return;
       }
@@ -2068,7 +2065,7 @@
       const alreadyApproved = approvedDevices.some(d => d.id === deviceId);
       if (alreadyApproved) {
         canControl = true;
-        localStorage.setItem("alreef_can_control", "true");
+        localStorage.setItem("maha_can_control", "true");
         renderRoleBadge();
         if (typeof refreshCurrentView === "function") refreshCurrentView();
         return;
@@ -2076,7 +2073,7 @@
 
       if (approvedDevices.length >= MAX_CONTROL_DEVICES) {
         canControl = false;
-        localStorage.setItem("alreef_can_control", "false");
+        localStorage.setItem("maha_can_control", "false");
         renderRoleBadge();
         alert(`تم بلوغ الحد الأقصى لأجهزة التحكّم (${MAX_CONTROL_DEVICES} أجهزة). يمكنكِ إزالة جهاز من الإعدادات لإتاحة مقعد جديد.`);
         return;
@@ -2087,7 +2084,7 @@
         activatedAt: new Date().toISOString()
       });
       canControl = true;
-      localStorage.setItem("alreef_can_control", "true");
+      localStorage.setItem("maha_can_control", "true");
       renderRoleBadge();
       if (typeof refreshCurrentView === "function") refreshCurrentView();
       alert("تم تفعيل وضع التحكّم على هذا الجهاز بنجاح.");
@@ -2097,10 +2094,10 @@
       approvedDevices = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       const isListed = approvedDevices.some(d => d.id === deviceId);
       canControl = hasAdminParam && (keyFromUrl === ADMIN_ACCESS_KEY) && isListed;
-      localStorage.setItem("alreef_can_control", String(canControl));
+      localStorage.setItem("maha_can_control", String(canControl));
       tryActivateControl().catch(err => {
         canControl = false;
-        localStorage.setItem('alreef_can_control', 'false');
+        localStorage.setItem('maha_can_control', 'false');
         console.error('Control activation failed:', err);
         renderRoleBadge();
       });
@@ -2110,13 +2107,13 @@
 
     onSnapshot(studentsCol, snap => {
       students = snap.docs.map(d => d.data());
-      localStorage.setItem("school_students", JSON.stringify(students));
+      localStorage.setItem("maha_students", JSON.stringify(students));
       if (typeof refreshCurrentView === "function") refreshCurrentView();
     });
 
     onSnapshot(recordsCol, snap => {
       records = dedupeAttendance(snap.docs.map(d => d.data()));
-      localStorage.setItem("school_records", JSON.stringify(records));
+      localStorage.setItem("maha_records", JSON.stringify(records));
       if (typeof refreshCurrentView === "function") refreshCurrentView();
     });
 
@@ -2125,20 +2122,19 @@
         const m = snap.data();
         if (m.schoolName) {
           schoolName = m.schoolName;
-          localStorage.setItem("school_name", schoolName);
+          localStorage.setItem("maha_name", schoolName);
         }
-                if (m.timeStart) {
+        if (m.timeStart) {
           timeStartSetting = m.timeStart;
-          localStorage.setItem("school_time_start", timeStartSetting);
+          localStorage.setItem("maha_time_start", timeStartSetting);
         }
-
-        if (m.timeLate) {
+               if (m.timeLate) {
           timeLateSetting = m.timeLate;
-          localStorage.setItem("school_time_late", timeLateSetting);
+          localStorage.setItem("maha_time_late", timeLateSetting);
         }
         if (m.timeZone && isValidTimeZone(m.timeZone)) {
           schoolTimeZone = m.timeZone;
-          localStorage.setItem('school_time_zone', schoolTimeZone);
+          localStorage.setItem('maha_time_zone', schoolTimeZone);
         }
         if (typeof refreshCurrentView === "function") refreshCurrentView();
       }
@@ -2235,8 +2231,7 @@
       await setDoc(metaDoc, metaObj, { merge: true });
     };
 
-      window.cloudClearAll = async function() {
-     
+    window.cloudClearAll = async function() {
       const recordSnap = await getDocs(recordsCol);
       const refs = recordSnap.docs.map(d => d.ref);
       for (let i = 0; i < refs.length; i += 450) {
@@ -2245,8 +2240,6 @@
         await batch.commit();
       }
     };
-
-
     window.cloudRestoreAll = async function(payload) {
       if (!canControl) throw new Error('الجهاز غير مخوّل بالاستعادة السحابية');
       const cleanStudents = Array.isArray(payload.students) ? payload.students : [];
