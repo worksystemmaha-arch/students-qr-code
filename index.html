@@ -1,0 +1,2284 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="googlebot" content="noindex, nofollow, noarchive">
+  <title>منظومة الحضور والغياب - مدرسة الريف الجديد</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #1677c8;
+      --dark: #0b4f88;
+      --pale: #eef6fd;
+      --ink: #243447;
+      --muted: #718096;
+      --success: #16834a;
+      --danger: #c53b3b;
+      --warning: #a66b00;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f4f7fb;
+      color: var(--ink);
+      font-family: Tahoma, Arial, sans-serif;
+    }
+
+    .sidebar {
+      position: fixed;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 255px;
+      background: linear-gradient(180deg, #0b4f88, #123b63);
+      color: #fff;
+      padding: 20px 14px;
+      overflow: auto;
+      z-index: 10;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 17px;
+      text-align: center;
+      padding: 12px 6px 20px;
+      border-bottom: 1px solid #ffffff30;
+      margin-bottom: 15px;
+    }
+
+    .brand i {
+      display: block;
+      font-size: 28px;
+      margin-bottom: 8px;
+      color: #a9d7ff;
+    }
+
+    .nav-btn {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: #dceeff;
+      text-align: right;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin: 2px 0;
+      font-size: 13.5px;
+      transition: 0.2s;
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active {
+      background: #ffffff20;
+      color: #fff;
+      font-weight: bold;
+    }
+
+    .nav-btn i {
+      width: 24px;
+    }
+
+    .main {
+      margin-right: 255px;
+      padding: 22px;
+      max-width: 1700px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      gap: 12px;
+    }
+
+    .page-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--dark);
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .cardx {
+      background: #fff;
+      border: 1px solid #e7edf4;
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 4px 15px #173b5c06;
+      margin-bottom: 18px;
+    }
+
+    .stat {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--pale);
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+    }
+
+    .stat strong {
+      font-size: 24px;
+      display: block;
+      line-height: 1.2;
+    }
+
+    .stat span {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .form-label {
+      font-weight: 700;
+      font-size: 12.5px;
+      margin-bottom: 4px;
+    }
+
+    .form-control,
+    .form-select {
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 13.5px;
+    }
+
+    .btn {
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      border-color: var(--blue);
+    }
+
+    .btn-primary:hover {
+      background: var(--dark);
+      border-color: var(--dark);
+    }
+
+    .table thead th {
+      background: #eef5fb;
+      color: #31516c;
+      white-space: nowrap;
+      font-size: 12.5px;
+      padding: 10px;
+    }
+
+    .table td {
+      vertical-align: middle;
+      font-size: 13px;
+      padding: 9px 10px;
+    }
+
+    .badge-status {
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 11.5px;
+      font-weight: bold;
+      display: inline-block;
+    }
+
+    .present {
+      background: #e4f7ec;
+      color: var(--success);
+    }
+
+    .absent {
+      background: #ffe8e8;
+      color: var(--danger);
+    }
+
+    .late {
+      background: #fff3d8;
+      color: var(--warning);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .empty {
+      text-align: center;
+      color: #8292a4;
+      padding: 28px;
+      font-size: 13.5px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .section-head h5 {
+      font-weight: 800;
+      margin: 0;
+      font-size: 16px;
+      color: var(--dark);
+    }
+
+    .qr-box {
+      background: #fff;
+      border: 2px dashed #b8cde0;
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scan-card-pop {
+      background: var(--pale);
+      border: 2px solid var(--blue);
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 12px;
+      text-align: center;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 15px;
+    }
+
+    .student-card {
+      border: 2px solid #1677c8;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      background: #fff;
+      position: relative;
+      break-inside: avoid;
+      box-shadow: 0 2px 8px #0000000d;
+    }
+
+    .student-card .card-header-title {
+      font-size: 11px;
+      font-weight: bold;
+      color: var(--dark);
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+    }
+
+    .student-card .st-name {
+      font-weight: 800;
+      font-size: 13.5px;
+      color: #1a202c;
+      margin-bottom: 2px;
+    }
+
+    .student-card .st-info {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .student-card .qr {
+      display: flex;
+      justify-content: center;
+      margin: 6px 0;
+    }
+
+    .report-grade {
+      margin: 18px 0;
+      padding: 14px;
+      border: 1px solid #d8e4ef;
+      border-radius: 10px;
+      break-inside: avoid;
+    }
+
+    .report-grade h5 {
+      background: #eef6fd;
+      padding: 8px 12px;
+      border-radius: 6px;
+      color: var(--dark);
+      font-size: 15px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .camera-wrap {
+      max-width: 480px;
+      margin: auto;
+    }
+
+    .note {
+      background: #fff8e7;
+      border: 1px solid #f5df9e;
+      color: #795b15;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+    }
+
+    @media (max-width: 900px) {
+      .sidebar {
+        width: 68px;
+        padding: 12px 6px;
+      }
+
+      .brand {
+        font-size: 0;
+        padding: 8px 0;
+      }
+
+      .brand i {
+        font-size: 22px;
+        margin: 0;
+      }
+
+      .nav-btn {
+        font-size: 0;
+        text-align: center;
+        padding: 10px 0;
+      }
+
+      .nav-btn i {
+        font-size: 16px;
+        width: auto;
+      }
+
+      .main {
+        margin-right: 68px;
+        padding: 12px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .sidebar,
+      .topbar,
+      .no-print {
+        display: none !important;
+      }
+
+      .main {
+        margin: 0;
+        padding: 0;
+        max-width: none;
+      }
+
+      .main > section {
+        display: none !important;
+      }
+
+      body.print-monthly #monthly,
+      body.print-student-monthly #monthly,
+      body.print-cards #cards {
+        display: block !important;
+      }
+
+      .cardx {
+        box-shadow: none;
+        border: 0;
+        padding: 0;
+      }
+
+      .cards-grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 10px !important;
+      }
+
+      body.print-student-monthly #monthlyReport {
+        padding: 0 !important;
+      }
+
+      body.print-student-monthly .student-month-page {
+        page-break-after: always;
+        break-after: page;
+        page-break-inside: avoid;
+        break-inside: avoid;
+        padding: 8mm 5mm !important;
+        min-height: 250mm;
+      }
+
+      body.print-student-monthly .student-month-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      body.print-student-monthly .student-month-page table {
+        width: 100%;
+        font-size: 11pt;
+      }
+
+      .student-card {
+        border: 1.5px solid #000 !important;
+        box-shadow: none !important;
+        page-break-inside: avoid;
+      }
+
+      .report-grade {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .report-grade.force-page {
+        break-before: page;
+      }
+
+      .table {
+        font-size: 10px !important;
+      }
+
+      .table td,
+      .table th {
+        padding: 4px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <aside class="sidebar no-print">
+    <div class="brand">
+      <i class="fa-solid fa-school"></i>
+      <span id="sideSchoolName">مدرسة الريف الجديد</span>
+    </div>
+    <button class="nav-btn active" onclick="page('dashboard',this)"><i class="fa-solid fa-gauge"></i><span>لوحة التحكم</span></button>
+    <button class="nav-btn" onclick="page('students',this)"><i class="fa-solid fa-users"></i><span>إدارة الطلاب</span></button>
+    <button class="nav-btn" onclick="page('scan',this)"><i class="fa-solid fa-qrcode"></i><span>مسح QR الحضور</span></button>
+    <button class="nav-btn" onclick="page('present',this)"><i class="fa-solid fa-circle-check"></i><span>سجل الحضور</span></button>
+    <button class="nav-btn" onclick="page('absent',this)"><i class="fa-solid fa-circle-xmark"></i><span>سجل الغياب</span></button>
+    <button class="nav-btn" onclick="page('late',this)"><i class="fa-solid fa-clock"></i><span>سجل التأخير</span></button>
+    <button class="nav-btn" onclick="page('allrecords',this)"><i class="fa-solid fa-list"></i><span>السجل الشامل</span></button>
+    <button class="nav-btn" onclick="page('monthly',this)"><i class="fa-solid fa-calendar-days"></i><span>التقارير الشهرية</span></button>
+    <button class="nav-btn" onclick="page('cards',this)"><i class="fa-solid fa-id-card"></i><span>بطاقات QR</span></button>
+    <button class="nav-btn ctrl-only" onclick="page('settings',this)"><i class="fa-solid fa-gear"></i><span>الإعدادات</span></button>
+    <div class="small text-center mt-4" style="color:#b9d7ee;font-size:11px">النسخة المطورّة 2.1</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <div class="page-title" id="schoolHeading">مدرسة الريف الجديد للتعليم الخاص</div>
+        <div class="sub" id="todayLabel"></div>
+      </div>
+      <div class="toolbar no-print">
+        <button class="btn btn-outline-primary btn-sm" onclick="backupData()"><i class="fa-solid fa-download"></i> نسخة احتياطية</button>
+        <button class="btn btn-outline-secondary btn-sm ctrl-only" onclick="document.getElementById('restoreFile').click()"><i class="fa-solid fa-upload"></i> استعادة</button>
+        <input id="restoreFile" type="file" accept="application/json" hidden onchange="restoreData(event)">
+      </div>
+    </header>
+
+    <!-- لوحة التحكم -->
+    <section id="dashboard">
+      <div class="row g-3 mb-3">
+        <div class="col-6 col-xl-3">
+          <div class="cardx stat"><div class="stat-icon"><i class="fa-solid fa-users"></i></div><div><strong id="stStudents">0</strong><span>إجمالي الطلاب</span></div></div>
+        </div>
+        <div class="col-6 col-xl-3">
+          <div class="cardx stat"><div class="stat-icon" style="color:var(--success)"><i class="fa-solid fa-check"></i></div><div><strong id="stPresent">0</strong><span>حضور اليوم</span></div></div>
+        </div>
+        <div class="col-6 col-xl-3">
+          <div class="cardx stat"><div class="stat-icon" style="color:var(--danger)"><i class="fa-solid fa-xmark"></i></div><div><strong id="stAbsent">0</strong><span>غياب اليوم</span></div></div>
+        </div>
+        <div class="col-6 col-xl-3">
+          <div class="cardx stat"><div class="stat-icon" style="color:var(--warning)"><i class="fa-solid fa-clock"></i></div><div><strong id="stLate">0</strong><span>تأخير اليوم</span></div></div>
+        </div>
+      </div>
+      <div class="cardx">
+        <div class="section-head">
+          <h5>ملخص حركة الحضور اليومية</h5>
+          <span class="sub" id="dashDate"></span>
+        </div>
+        <div id="dashSummary" class="empty">لا توجد سجلات لهذا اليوم حتى الآن.</div>
+        <div class="toolbar mt-3">
+          <button class="btn btn-primary btn-sm ctrl-only" onclick="page('scan')"><i class="fa-solid fa-qrcode"></i> بدء تسجيل الحضور الآن</button>
+          <button class="btn btn-outline-primary btn-sm" onclick="page('monthly')">عرض التقارير الشهرية</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- إدارة الطلاب -->
+    <section id="students" class="hidden">
+      <div class="cardx ctrl-only">
+        <div class="section-head">
+          <h5 id="studentFormTitle">إضافة طالب جديد</h5>
+          <button class="btn btn-outline-secondary btn-sm" onclick="resetStudentForm()">تفريغ الحقول</button>
+        </div>
+        <form id="studentForm" onsubmit="saveStudent(event)">
+          <input type="hidden" id="editId">
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label class="form-label">اسم الطالب بالكامل *</label>
+              <input id="sName" class="form-control" required placeholder="مثال: أحمد محمد علي">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">الصف / المرحلة *</label>
+              <select id="sClass" class="form-select" required>
+                <option value="">اختاري الصف أو المرحلة...</option>
+                <option value="الروضة">الروضة</option>
+                <option value="التمهيدي">التمهيدي</option>
+                <option value="الصف الأول">الصف الأول</option>
+                <option value="الصف الثاني">الصف الثاني</option>
+                <option value="الصف الثالث">الصف الثالث</option>
+                <option value="الصف الرابع">الصف الرابع</option>
+                <option value="الصف الخامس">الصف الخامس</option>
+                <option value="الصف السادس">الصف السادس</option>
+                <option value="الصف السابع">الصف السابع</option>
+                <option value="الصف الثامن">الصف الثامن</option>
+                <option value="الصف التاسع">الصف التاسع</option>
+                <option value="أولى ثانوي">أولى ثانوي</option>
+                <option value="ثاني ثانوي">ثاني ثانوي</option>
+                <option value="ثالث ثانوي">ثالث ثانوي</option>
+              </select>
+            </div>
+            <div class="col-md-2">
+              <label class="form-label">الشعبة</label>
+              <input id="sSection" class="form-control" placeholder="أ">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">رقم المقعد</label>
+              <input id="sSeat" class="form-control" placeholder="12">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">رقم هاتف ولي الأمر (واتساب)</label>
+              <input id="sPhone" class="form-control" placeholder="091xxxxxxx">
+            </div>
+          </div>
+          <div class="mt-3">
+            <button class="btn btn-primary" type="submit"><i class="fa-solid fa-floppy-disk"></i> حفظ بيانات الطالب</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="cardx">
+        <div class="section-head">
+          <h5>قائمة الطلاب المسجلين</h5>
+          <div class="toolbar">
+            <input id="studentSearch" class="form-control form-control-sm" placeholder="ابحث بالاسم أو الصف..." oninput="renderStudents()" style="min-width:200px">
+            <button class="btn btn-outline-success btn-sm" onclick="downloadStudentsExcel()"><i class="fa-solid fa-file-excel"></i> تصدير الطلاب Excel</button>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>اسم الطالب</th>
+                <th>الصف</th>
+                <th>الشعبة</th>
+                <th>رقم المقعد</th>
+                <th>هاتف ولي الأمر</th>
+                <th>رمز QR</th>
+                <th class="ctrl-only">إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="studentsBody"></tbody>
+          </table>
+        </div>
+        <div id="studentsEmpty" class="empty hidden">لا يوجد طلاب مضافون.</div>
+      </div>
+    </section>
+
+    <!-- مسح QR وتسجيل -->
+    <section id="scan" class="hidden">
+      <div class="row g-3">
+        <div class="col-lg-6">
+          <div class="cardx">
+            <div class="section-head">
+              <h5>مسح رمز QR السريع</h5>
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="autoStatusCheck" checked onchange="toggleAutoStatus()">
+                <label class="form-check-label small fw-bold" for="autoStatusCheck">تحديد الحالة تلقائياً حسب الوقت</label>
+              </div>
+            </div>
+
+            <div id="manualStatusWrap" class="mb-3 hidden">
+              <label class="form-label">الحالة اليدوية المراد تسجيلها</label>
+              <select id="scanStatus" class="form-select">
+                <option value="حاضر">حاضر</option>
+                <option value="متأخر">متأخر</option>
+                <option value="غائب">غائب</option>
+              </select>
+            </div>
+
+            <div class="camera-wrap">
+              <div id="reader" class="qr-box">
+                <div class="py-4 text-muted">
+                  <i class="fa-solid fa-camera fa-2x mb-2"></i>
+                  <p>اضغطي على "تشغيل الكاميرا" للمسح المباشر</p>
+                </div>
+              </div>
+              <div class="toolbar mt-3 justify-content-center">
+                <button class="btn btn-primary" onclick="startScanner()"><i class="fa-solid fa-camera"></i> تشغيل الكاميرا</button>
+                <button class="btn btn-outline-secondary" onclick="stopScanner()"><i class="fa-solid fa-stop"></i> إيقاف الكاميرا</button>
+              </div>
+            </div>
+
+            <div id="scanPopCard"></div>
+            <div id="scanMessage" class="mt-3"></div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="cardx">
+            <h5 class="mb-3">التسجيل عبر القارئ اليدوي / الإدخال السريع</h5>
+            <label class="form-label">رمز الطالب (Barcode / QR ID)</label>
+            <div class="input-group mb-3">
+              <input id="manualQR" class="form-control" placeholder="امسحي بالماسح اليدوي أو اكتبي الرمز..." onkeyup="if(event.key==='Enter')manualRegister()">
+              <button class="btn btn-primary" onclick="manualRegister()">تسجيل</button>
+            </div>
+            <hr>
+            <label class="form-label">أو اختاري الطالب مباشرة من القائمة</label>
+            <select id="manualStudent" class="form-select mb-3"><option value="">اختاري الطالب...</option></select>
+            <button class="btn btn-outline-primary w-100" onclick="registerSelectedStudent()">تسجيل الطالب المحدد</button>
+
+            <div class="note mt-3">
+              <i class="fa-solid fa-circle-info me-1"></i>
+              <strong>ملاحظة التشغيل:</strong> يتذكر النظام الحالة الأخيرة، وفي حال تكرار المسح لنفس الطالب خلال اليوم سيُطلب تأكيد التعديل.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- سجل الحضور -->
+    <section id="present" class="hidden">
+      <div class="cardx">
+        <div class="section-head">
+          <h5>سجل الحضور اليومي</h5>
+          <div class="toolbar">
+            <input type="date" id="presentDate" class="form-control form-control-sm" style="max-width:170px" onchange="renderCategory('حاضر')">
+            <button class="btn btn-success btn-sm" onclick="exportCategoryExcel('حاضر','presentDate','سجل_الحضور')"><i class="fa-solid fa-file-excel"></i> تصدير الحضور Excel</button>
+          </div>
+        </div>
+        <div id="presentTable"></div>
+      </div>
+    </section>
+
+    <!-- سجل الغياب -->
+    <section id="absent" class="hidden">
+      <div class="cardx">
+        <div class="section-head">
+          <h5>سجل الغياب اليومي</h5>
+          <div class="toolbar">
+            <input type="date" id="absentDate" class="form-control form-control-sm" style="max-width:170px" onchange="renderCategory('غائب')">
+            <button class="btn btn-success btn-sm" onclick="exportCategoryExcel('غائب','absentDate','سجل_الغياب')"><i class="fa-solid fa-file-excel"></i> تصدير الغياب Excel</button>
+          </div>
+        </div>
+        <div id="absentTable"></div>
+      </div>
+    </section>
+
+    <!-- سجل التأخير -->
+    <section id="late" class="hidden">
+      <div class="cardx">
+        <div class="section-head">
+          <h5>سجل التأخير اليومي</h5>
+          <div class="toolbar">
+            <input type="date" id="lateDate" class="form-control form-control-sm" style="max-width:170px" onchange="renderCategory('متأخر')">
+            <button class="btn btn-success btn-sm" onclick="exportCategoryExcel('متأخر','lateDate','سجل_التأخير')"><i class="fa-solid fa-file-excel"></i> تصدير التأخير Excel</button>
+          </div>
+        </div>
+        <div id="lateTable"></div>
+      </div>
+    </section>
+
+    <!-- السجل الشامل -->
+    <section id="allrecords" class="hidden">
+      <div class="cardx">
+        <div class="section-head">
+          <h5>السجل الشامل لجميع الأيام</h5>
+          <div class="toolbar">
+            <input type="date" id="allDate" class="form-control form-control-sm" style="max-width:170px" onchange="renderAll()">
+            <button class="btn btn-success btn-sm" onclick="exportAllExcel()"><i class="fa-solid fa-file-excel"></i> تصدير الشامل Excel</button>
+          </div>
+        </div>
+        <div class="table-responsive" id="allTable"></div>
+      </div>
+    </section>
+
+    <!-- التقارير الشهرية -->
+    <section id="monthly" class="hidden">
+      <div class="cardx no-print">
+        <div class="section-head">
+          <h5>التقرير الشهري التجميعي</h5>
+        </div>
+        <div class="row g-3 align-items-end">
+          <div class="col-md-3">
+            <label class="form-label">الشهر المستهدف</label>
+            <input type="month" id="reportMonth" class="form-control">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">طريقة العرض</label>
+            <select id="reportType" class="form-select" onchange="toggleReportGrade()">
+              <option value="all">جميع الصفوف في تقرير واحد</option>
+              <option value="single">تقرير صف محدد</option>
+            </select>
+          </div>
+          <div class="col-md-3" id="gradePickerWrap">
+            <label class="form-label">اختيار الصف</label>
+            <select id="reportGrade" class="form-select" onchange="fillReportSections()"><option value="">كل الصفوف</option></select>
+          </div>
+          <div class="col-md-3">
+            <button class="btn btn-primary w-100" onclick="generateMonthlyReport()"><i class="fa-solid fa-chart-pie"></i> عرض التقرير</button>
+          </div>
+        </div>
+        <div class="row g-3 align-items-end mt-1">
+          <div class="col-md-4">
+            <label class="form-label">الصف للكشف التفصيلي</label>
+            <select id="sectionGrade" class="form-select" onchange="fillReportSections()"><option value="">اختاري الصف...</option></select>
+            <label class="form-label mt-2">الشعبة</label>
+            <select id="reportSection" class="form-select"><option value="">اختاري الصف أولاً</option></select>
+          </div>
+          <div class="col-md-5">
+            <div class="note py-2">ينشئ ملفاً واحداً للطباعة أو الحفظ PDF، وفيه صفحة مستقلة لكل طالب من الشعبة.</div>
+          </div>
+          <div class="col-md-3">
+            <button class="btn btn-success w-100" onclick="generateSectionStudentReport()"><i class="fa-solid fa-file-pdf"></i> كشف شهري لكل طلاب الشعبة</button>
+          </div>
+        </div>
+        <hr class="ctrl-only">
+        <h6 class="ctrl-only">اعتماد غياب نهاية الدوام</h6>
+        <div class="row g-2 align-items-end ctrl-only">
+          <div class="col-md-4">
+            <label class="form-label">تاريخ اليوم الدراسي</label>
+            <input type="date" id="closeDate" class="form-control">
+          </div>
+          <div class="col-md-5">
+            <div class="note py-2">تسجيل جميع الطلاب الذين لم يُسجلوا اليوم كـ "غائبين" تلقائياً بعد انتهاء الدوام.</div>
+          </div>
+          <div class="col-md-3">
+            <button class="btn btn-outline-danger w-100" onclick="approveDailyAbsences()"><i class="fa-solid fa-user-check"></i> اعتماد غياب البقية</button>
+          </div>
+        </div>
+        <div class="toolbar mt-3">
+          <button class="btn btn-outline-primary" onclick="printMonthlyReport()"><i class="fa-solid fa-print"></i> طباعة / حفظ التقرير PDF</button>
+        </div>
+      </div>
+      <div id="monthlyReport" class="cardx">
+        <div class="empty">حدد الشهر واضغط «عرض التقرير».</div>
+      </div>
+    </section>
+
+    <!-- بطاقات الطلاب QR -->
+    <section id="cards" class="hidden">
+      <div class="cardx no-print">
+        <div class="section-head">
+          <h5>طباعة بطاقات الطلاب (QR ID)</h5>
+          <div class="toolbar">
+            <select id="cardsClass" class="form-select form-select-sm" style="max-width:200px" onchange="renderCards()">
+              <option value="">جميع الصفوف</option>
+            </select>
+            <button class="btn btn-primary btn-sm" onclick="printCards()"><i class="fa-solid fa-print"></i> طباعة البطاقات الآن</button>
+          </div>
+        </div>
+      </div>
+      <div id="cardsGrid" class="cards-grid"></div>
+    </section>
+
+    <!-- الإعدادات -->
+    <section id="settings" class="hidden ctrl-only">
+      <div class="cardx">
+        <h5 class="mb-3">إعدادات المدرسة والتوقيت</h5>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">اسم المؤسسة / المدرسة</label>
+            <input id="schoolNameInput" class="form-control" placeholder="مدرسة الريف الجديد للتعليم الخاص">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">وقت بداية التواجد (حاضر)</label>
+            <input type="time" id="timeStart" class="form-control" value="08:30">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">وقت احتساب التأخير</label>
+            <input type="time" id="timeLate" class="form-control" value="10:00">
+          </div>
+        </div>
+        <div class="mt-3">
+          <button class="btn btn-primary" onclick="saveSettings()"><i class="fa-solid fa-floppy-disk"></i> حفظ الإعدادات</button>
+        </div>
+      </div>
+
+      <div class="cardx">
+        <div class="section-head">
+          <h5>الأجهزة المعتمدة للتحكّم (بحد أقصى 3 أجهزة)</h5>
+          <span class="sub" id="devicesCounter">0 / 3</span>
+        </div>
+        <div id="approvedDevicesList" class="small text-muted">جاري تحميل قائمة الأجهزة...</div>
+      </div>
+
+        <div class="cardx">
+        <h5 class="text-danger">إدارة البيانات والتهيئة</h5>
+        <p class="sub">تتم مسح هذه البيانات خلال نهاية السنة (يُمسح سجل الحضور والغياب والتأخير فقط وتبقى بيانات الطلاب محفوظة). يُنصح بأخذ نسخة احتياطية أولاً.</p>
+        <button class="btn btn-outline-danger" onclick="clearData()"><i class="fa-solid fa-trash"></i> مسح سجلات الحضور والغياب والتأخير فقط</button>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    let schoolTimeZone = localStorage.getItem('school_time_zone') || 'Africa/Tripoli';
+    const today = () => {
+      const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: schoolTimeZone, year: 'numeric', month: '2-digit', day: '2-digit'
+      }).formatToParts(new Date());
+      const v = Object.fromEntries(parts.map(p => [p.type, p.value]));
+      return `${v.year}-${v.month}-${v.day}`;
+    };
+    function isValidTimeZone(zone) { try { new Intl.DateTimeFormat('en-US', { timeZone: zone }); return true; } catch (_) { return false; } }
+    const uid = () => ('STU-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6)).toUpperCase();
+    const tripoliTime = (date = new Date()) => new Intl.DateTimeFormat('en-GB', {
+      timeZone: schoolTimeZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+    }).format(date);
+
+    function readArrayCache(key) {
+      try {
+        const value = JSON.parse(localStorage.getItem(key) || '[]');
+        return Array.isArray(value) ? value : [];
+      } catch (err) {
+        console.error(`تعذرت قراءة التخزين المحلي (${key})`, err);
+        return [];
+      }
+    }
+    let students = readArrayCache('school_students');
+    let records = readArrayCache('school_records');
+    let schoolName = localStorage.getItem('school_name') || 'مدرسة الريف الجديد للتعليم الخاص';
+    let timeStartSetting = localStorage.getItem('school_time_start') || '07:30';
+    let timeLateSetting = localStorage.getItem('school_time_late') || '08:15';
+
+    let scanner = null;
+    let lastScannedId = null;
+    let lastScannedTime = 0;
+
+    function canControlDevice() {
+      return typeof window.isControlDevice === 'function' ? window.isControlDevice() : false;
+    }
+
+    function requireControl() {
+      if (!canControlDevice()) {
+        alert('هذا الجهاز في وضع المشاهدة فقط. التعديل متاح من الأجهزة المعتمدة عبر رابط التحكّم.');
+        return false;
+      }
+      return true;
+    }
+
+    function playSound(type) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        if (type === 'success') {
+          osc.frequency.value = 880;
+          gain.gain.value = 0.1;
+          osc.start();
+          osc.stop(ctx.currentTime + 0.15);
+        } else if (type === 'warning') {
+          osc.frequency.value = 440;
+          gain.gain.value = 0.15;
+          osc.start();
+          osc.stop(ctx.currentTime + 0.25);
+        } else {
+          osc.frequency.value = 220;
+          gain.gain.value = 0.2;
+          osc.start();
+          osc.stop(ctx.currentTime + 0.35);
+        }
+      } catch (e) {}
+    }
+
+    function dedupeAttendance(list) {
+      const byDay = new Map();
+      const rank = r => {
+        const stamp = Date.parse(r.updatedAt || r.createdAt || '') || 0;
+        const normalizedTime = String(r.time || '').replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c));
+        const time = normalizedTime.match(/(\d{1,2}):(\d{2})/);
+        const minutes = time ? Number(time[1]) * 60 + Number(time[2]) : -1;
+        const canonical = r.id === `${r.date}_${r.studentId}` ? 1 : 0;
+        return [stamp, minutes, canonical];
+      };
+      for (const r of (Array.isArray(list) ? list : [])) {
+        if (!r || !r.studentId || !r.date) continue;
+        const key = `${r.studentId}__${r.date}`;
+        const previous = byDay.get(key);
+        if (!previous) { byDay.set(key, r); continue; }
+        const a = rank(r), b = rank(previous);
+        if (a[0] > b[0] || (a[0] === b[0] && a[1] > b[1]) ||
+            (a[0] === b[0] && a[1] === b[1] && a[2] > b[2])) {
+          byDay.set(key, r);
+        }
+      }
+      return [...byDay.values()];
+    }
+
+    function saveLocalCache() {
+      records = dedupeAttendance(records);
+      localStorage.setItem('school_students', JSON.stringify(students));
+      localStorage.setItem('school_records', JSON.stringify(records));
+      localStorage.setItem('school_name', schoolName);
+      localStorage.setItem('school_time_start', timeStartSetting);
+      localStorage.setItem('school_time_late', timeLateSetting);
+      localStorage.setItem('school_time_zone', schoolTimeZone);
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[c]));
+    }
+
+    function statusClass(s) {
+      return s === 'حاضر' ? 'present' : s === 'غائب' ? 'absent' : 'late';
+    }
+
+    function statusBadge(s) {
+      return `<span class="badge-status ${statusClass(s)}">${esc(s)}</span>`;
+    }
+
+    function applyRoleVisibility() {
+      const ctrl = canControlDevice();
+      document.querySelectorAll('.ctrl-only').forEach(el => {
+        el.classList.toggle('hidden', !ctrl);
+      });
+      if (!ctrl && !$('settings').classList.contains('hidden')) {
+        page('dashboard');
+      }
+    }
+
+    function refreshCurrentView() {
+      applyRoleVisibility();
+      if (typeof window.renderDevicesAdmin === 'function') window.renderDevicesAdmin();
+      const activeSec = [...document.querySelectorAll('main section')].find(s => !s.classList.contains('hidden'));
+      const name = activeSec ? activeSec.id : 'dashboard';
+      if (name === 'dashboard') dashboard();
+      if (name === 'students') renderStudents();
+      if (name === 'scan') fillManualStudents();
+      if (name === 'present') renderCategory('حاضر');
+      if (name === 'absent') renderCategory('غائب');
+      if (name === 'late') renderCategory('متأخر');
+      if (name === 'allrecords') renderAll();
+      if (name === 'monthly') {
+        fillReportGrades();
+        generateMonthlyReport();
+      }
+      if (name === 'cards') renderCards();
+    }
+
+    function page(name, btn) {
+      if (name === 'settings' && !requireControl()) return;
+      document.querySelectorAll('main section').forEach(x => x.classList.add('hidden'));
+      $(name).classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(x => x.classList.remove('active'));
+      if (btn) {
+        btn.classList.add('active');
+      } else {
+        const b = [...document.querySelectorAll('.nav-btn')].find(x => x.getAttribute('onclick')?.includes("'" + name + "'"));
+        if (b) b.classList.add('active');
+      }
+      if (name === 'dashboard') dashboard();
+      if (name === 'students') renderStudents();
+      if (name === 'scan') {
+        $('manualQR').focus();
+        fillManualStudents();
+      }
+      if (name === 'present') renderCategory('حاضر');
+      if (name === 'absent') renderCategory('غائب');
+      if (name === 'late') renderCategory('متأخر');
+      if (name === 'allrecords') renderAll();
+      if (name === 'monthly') {
+        fillReportGrades();
+        generateMonthlyReport();
+      }
+      if (name === 'cards') renderCards();
+      if (name === 'settings') {
+        $('schoolNameInput').value = schoolName;
+        $('timeStart').value = timeStartSetting;
+        $('timeLate').value = timeLateSetting;
+        
+        if (typeof window.renderDevicesAdmin === 'function') window.renderDevicesAdmin();
+      }
+      applyRoleVisibility();
+    }
+
+    function dashboard() {
+      let d = today(), r = records.filter(x => x.date === d);
+      $('stStudents').textContent = students.length;
+      $('stPresent').textContent = r.filter(x => x.status === 'حاضر').length;
+      $('stAbsent').textContent = r.filter(x => x.status === 'غائب').length;
+      $('stLate').textContent = r.filter(x => x.status === 'متأخر').length;
+      $('dashDate').textContent = d;
+      $('todayLabel').textContent = new Intl.DateTimeFormat('ar-LY', {
+        timeZone: schoolTimeZone, weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+      }).format(new Date());
+      $('schoolHeading').textContent = schoolName;
+      $('sideSchoolName').textContent = schoolName.length > 22 ? schoolName.slice(0, 20) + '...' : schoolName;
+      $('dashSummary').innerHTML = r.length
+        ? `تم تسجيل <b>${r.length}</b> حالة اليوم: ${r.filter(x => x.status === 'حاضر').length} حضور، ${r.filter(x => x.status === 'غائب').length} غياب، ${r.filter(x => x.status === 'متأخر').length} تأخير.`
+        : 'لا توجد سجلات لليوم الحالي حتى الآن.';
+    }
+
+    function resetStudentForm() {
+      $('studentForm').reset();
+      $('editId').value = '';
+      $('sClass').value = '';
+      $('studentFormTitle').textContent = 'إضافة طالب جديد';
+    }
+
+    async function saveStudent(e) {
+      e.preventDefault();
+      if (!requireControl()) return;
+      let id = $('editId').value;
+      let data = {
+        id: id || uid(),
+        name: $('sName').value.trim(),
+        className: $('sClass').value.trim(),
+        section: $('sSection').value.trim(),
+        seat: $('sSeat').value.trim(),
+        phone: $('sPhone').value.trim()
+      };
+      if (id) {
+        let i = students.findIndex(s => s.id === id);
+        if (i >= 0) {
+          students[i] = { ...students[i], ...data };
+          // Keep the student's historical attendance grouped under the updated class/section.
+          records = records.map(r => r.studentId === id ? {
+            ...r, name: data.name, className: data.className, section: data.section,
+            seat: data.seat, phone: data.phone
+          } : r);
+        }
+      } else {
+        students.push(data);
+      }
+      saveLocalCache();
+      let cloudError = null;
+      try {
+        if (typeof window.cloudSaveStudent !== 'function') throw new Error('خدمة السحابة غير جاهزة');
+        await window.cloudSaveStudent(data);
+      } catch (err) { cloudError = err; console.error('Student cloud save failed:', err); }
+      resetStudentForm();
+      renderStudents();
+      dashboard();
+      alert(cloudError
+        ? 'تم حفظ بيانات الطالب على هذا الجهاز، لكن تعذرت مزامنتها مع السحابة. لا تعتمدي على جهاز آخر قبل نجاح المزامنة.'
+        : 'تم حفظ بيانات الطالب ومزامنتها بنجاح.');
+    }
+
+    function renderStudents() {
+      let q = ($('studentSearch')?.value || '').trim().toLowerCase();
+      let arr = students.filter(s => (s.name + ' ' + s.className + ' ' + s.section + ' ' + (s.phone || '')).toLowerCase().includes(q));
+      const ctrl = canControlDevice();
+      $('studentsBody').innerHTML = arr.map((s, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td class="fw-bold">${esc(s.name)}</td>
+          <td>${esc(s.className)}</td>
+          <td>${esc(s.section || '-')}</td>
+          <td>${esc(s.seat || '-')}</td>
+          <td>${s.phone ? `<a href="https://wa.me/${s.phone.replace(/[^0-9]/g, '')}" target="_blank" class="text-decoration-none"><i class="fa-brands fa-whatsapp text-success"></i> ${esc(s.phone)}</a>` : '-'}</td>
+          <td><code>${esc(s.id)}</code></td>
+          <td class="ctrl-only ${ctrl ? '' : 'hidden'}">
+            <button class="btn btn-sm btn-outline-primary" onclick="editStudent('${s.id}')"><i class="fa fa-edit"></i></button>
+            <button class="btn btn-sm btn-outline-danger" onclick="deleteStudent('${s.id}')"><i class="fa fa-trash"></i></button>
+          </td>
+        </tr>
+      `).join('');
+      $('studentsEmpty').classList.toggle('hidden', arr.length > 0);
+      applyRoleVisibility();
+    }
+
+    function matchClassOption(val) {
+      const select = $('sClass');
+      const options = [...select.options].map(o => o.value).filter(Boolean);
+      if (options.includes(val)) return val;
+      const clean = String(val || '').replace(/^الصف\s+/, '').trim();
+      const found = options.find(o => o === clean || o.replace(/^الصف\s+/, '').trim() === clean);
+      return found || '';
+    }
+
+    function editStudent(id) {
+      if (!requireControl()) return;
+      let s = students.find(x => x.id === id);
+      if (!s) return;
+      $('editId').value = s.id;
+      $('sName').value = s.name;
+      $('sClass').value = matchClassOption(s.className);
+      $('sSection').value = s.section || '';
+      $('sSeat').value = s.seat || '';
+      $('sPhone').value = s.phone || '';
+      $('studentFormTitle').textContent = 'تعديل بيانات طالب';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function deleteStudent(id) {
+      if (!requireControl()) return;
+      const st = students.find(s => s.id === id);
+      const stName = st?.name || id;
+      if (!confirm(`هل تريدين حذف الطالب (${stName}) من قائمة الطلاب؟`)) return;
+
+      // Student removal is archival: attendance history is intentionally retained.
+      if (typeof window.cloudDeleteStudent !== 'function') { alert('خدمة السحابة غير جاهزة؛ لم يتم حذف الطالب.'); return; }
+      try { await window.cloudDeleteStudent(id); }
+      catch (err) { alert('تعذّر حذف الطالب من السحابة؛ لم يتم حذفه من القائمة.'); return; }
+      students = students.filter(s => s.id !== id);
+      saveLocalCache();
+
+      renderStudents();
+      dashboard();
+      refreshCurrentView();
+      alert('تم حذف الطالب من القائمة مع الاحتفاظ بجميع سجلات حضوره وغيابه السابقة.');
+    }
+
+    function fillManualStudents() {
+      $('manualStudent').innerHTML = '<option value="">اختاري الطالب...</option>' +
+        students.slice().sort((a, b) => a.name.localeCompare(b.name, 'ar')).map(s => `<option value="${s.id}">${esc(s.name)} — ${esc(s.className)} ${esc(s.section)}</option>`).join('');
+    }
+
+    function toggleAutoStatus() {
+      let isAuto = $('autoStatusCheck').checked;
+      $('manualStatusWrap').classList.toggle('hidden', isAuto);
+    }
+
+    function getCalculatedStatus() {
+      if (!$('autoStatusCheck').checked) return $('scanStatus').value;
+      const currentTime = tripoliTime();
+      return currentTime >= timeLateSetting ? 'متأخر' : 'حاضر';
+    }
+
+    async function registerStudent(id, statusOverride = null) {
+      if (!requireControl()) return;
+      let s = students.find(x => x.id === id);
+      if (!s) {
+        playSound('danger');
+        showScan('لم يتم العثور على طالب بهذا الرمز!', 'danger');
+        return;
+      }
+
+      let targetStatus = statusOverride || getCalculatedStatus();
+      let d = today();
+      let currentTimeStr = tripoliTime();
+      let old = records.find(x => x.studentId === id && x.date === d);
+      let targetRecord = null;
+
+      if (old) {
+        if (old.status === targetStatus) {
+          playSound('warning');
+          showScan(`الطالب <b>${esc(s.name)}</b> مسجل بالفعل بحالة (<b>${targetStatus}</b>) اليوم.`, 'warning');
+          showPopCard(s, targetStatus, currentTimeStr);
+          return;
+        }
+        if (!confirm(`الطالب ${s.name} مسجل اليوم بحالة «${old.status}». هل تريدين تعديل الحالة إلى «${targetStatus}»؟`)) return;
+        old.id = old.id || `${d}_${s.id}`;
+        old.status = targetStatus;
+        old.time = currentTimeStr;
+        old.updatedAt = new Date().toISOString();
+        targetRecord = old;
+      } else {
+        targetRecord = {
+          id: `${d}_${s.id}`,
+          studentId: s.id,
+          name: s.name,
+          className: s.className,
+          section: s.section || '',
+          seat: s.seat || '',
+          phone: s.phone || '',
+          date: d,
+          time: currentTimeStr,
+          status: targetStatus,
+          createdAt: new Date().toISOString()
+        };
+        records.push(targetRecord);
+      }
+
+      saveLocalCache();
+      let cloudSaved = true;
+      if (typeof window.cloudSaveRecord !== 'function') cloudSaved = false;
+      else {
+        try { await window.cloudSaveRecord(targetRecord); }
+        catch (err) { cloudSaved = false; console.error('Attendance cloud save failed:', err); }
+      }
+      if (cloudSaved) {
+        playSound('success');
+        showScan(`تم تسجيل: <b>${esc(s.name)}</b> — <span class="badge-status ${statusClass(targetStatus)}">${targetStatus}</span>`, 'success');
+      } else {
+        playSound('warning');
+        showScan(`تم تسجيل ${esc(s.name)} محلياً، لكن فشلت المزامنة السحابية. أعيدي المزامنة قبل استخدام جهاز آخر.`, 'warning');
+      }
+      showPopCard(s, targetStatus, currentTimeStr);
+      dashboard();
+    }
+
+    function showPopCard(s, status, time) {
+      $('scanPopCard').innerHTML = `
+        <div class="scan-card-pop">
+          <div class="fw-bold fs-5">${esc(s.name)}</div>
+          <div class="small text-muted">${esc(s.className)} - الشعبة: ${esc(s.section || '-')} | المقعد: ${esc(s.seat || '-')}</div>
+          <div class="mt-2">${statusBadge(status)} <span class="ms-2 small text-muted"><i class="fa-regular fa-clock"></i> ${time}</span></div>
+        </div>
+      `;
+    }
+
+    function showScan(msg, type) {
+      $('scanMessage').innerHTML = `<div class="alert alert-${type} mb-0">${msg}</div>`;
+    }
+
+    function manualRegister() {
+      if (!requireControl()) return;
+      let v = $('manualQR').value.trim();
+      if (!v) return;
+      let s = students.find(x => x.id === v) || students.find(x => x.id.toLowerCase() === v.toLowerCase());
+      if (!s) {
+        showScan('رمز الطالب غير صحيح أو غير موجود.', 'danger');
+        playSound('danger');
+        return;
+      }
+      registerStudent(s.id);
+      $('manualQR').value = '';
+      $('manualQR').focus();
+    }
+
+    function registerSelectedStudent() {
+      if (!requireControl()) return;
+      let id = $('manualStudent').value;
+      if (!id) return alert('اختاري الطالب أولاً');
+      registerStudent(id);
+    }
+
+    async function startScanner() {
+      if (!requireControl()) return;
+      if (typeof Html5Qrcode === 'undefined') {
+        showScan('تعذر تحميل قارئ الكاميرا. تحققي من الاتصال بالإنترنت.', 'danger');
+        return;
+      }
+      try {
+        if (scanner) await stopScanner();
+        scanner = new Html5Qrcode('reader');
+        await scanner.start(
+          { facingMode: 'environment' },
+          { fps: 12, qrbox: { width: 240, height: 240 } },
+          decoded => {
+            let now = Date.now();
+            let code = decoded.trim();
+            if (code === lastScannedId && (now - lastScannedTime < 3000)) return;
+            lastScannedId = code;
+            lastScannedTime = now;
+
+            let s = students.find(x => x.id === code);
+            if (s) {
+              registerStudent(s.id);
+            } else {
+              playSound('danger');
+              showScan('رمز QR المقروء غير مسجل بالنظام.', 'danger');
+            }
+          },
+          () => {}
+        );
+        showScan('الكاميرا تعمل بنجاح. وجهي البطاقات نحو العدسة.', 'info');
+      } catch (e) {
+        showScan('تعذر تشغيل الكاميرا. يرجى إعطاء الصلاحية أو استخدام القارئ اليدوي.', 'danger');
+      }
+    }
+
+    async function stopScanner() {
+      if (scanner) {
+        try {
+          if (scanner.isScanning) await scanner.stop();
+          scanner.clear();
+        } catch (e) {}
+        scanner = null;
+      }
+    }
+
+    function sendWhatsAppNotice(phone, name, status, date) {
+      if (!phone) return alert('لا يوجد رقم هاتف مسجل لولي أمر هذا الطالب.');
+      let cleanPhone = phone.replace(/[^0-9]/g, '');
+      if (cleanPhone.startsWith('0')) cleanPhone = '218' + cleanPhone.slice(1);
+      let text = `السلام عليكم ورحمة الله، نحيطكم علماً بأن ابنكم/ابنتكم (${name}) مسجل لديكم بحالة [${status}] بتاريخ ${date} في مدرسة الريف الجديد للتعليم الخاص.`;
+      window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    function tableHTML(arr, withActions = false) {
+      if (!arr.length) return '<div class="empty">لا توجد سجلات مطابقة.</div>';
+      const showEditCol = withActions && canControlDevice();
+      return `
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>اسم الطالب</th>
+                <th>الصف</th>
+                <th>الشعبة</th>
+                <th>المقعد</th>
+                <th>التاريخ</th>
+                <th>الوقت</th>
+                <th>الحالة</th>
+                <th>إشعار ولي الأمر</th>
+                ${showEditCol ? '<th>تعديل / حذف</th>' : ''}
+              </tr>
+            </thead>
+            <tbody>
+              ${arr.map((r, i) => `
+                <tr>
+                  <td>${i + 1}</td>
+                  <td class="fw-bold">${esc(r.name)}</td>
+                  <td>${esc(r.className)}</td>
+                  <td>${esc(r.section || '-')}</td>
+                  <td>${esc(r.seat || '-')}</td>
+                  <td>${esc(r.date)}</td>
+                  <td>${esc(r.time || '-')}</td>
+                  <td>${statusBadge(r.status)}</td>
+                  <td>
+                    ${r.phone ? `<button class="btn btn-sm btn-outline-success" onclick="sendWhatsAppNotice('${r.phone}','${esc(r.name)}','${r.status}','${r.date}')"><i class="fa-brands fa-whatsapp"></i> إشعار</button>` : '-'}
+                  </td>
+                  ${showEditCol ? `
+                    <td>
+                      <div class="d-flex gap-1 align-items-center">
+                        <select class="form-select form-select-sm" style="min-width:100px" onchange="changeStatus('${r.studentId}','${r.date}',this.value)">
+                          <option ${r.status === 'حاضر' ? 'selected' : ''}>حاضر</option>
+                          <option ${r.status === 'غائب' ? 'selected' : ''}>غائب</option>
+                          <option ${r.status === 'متأخر' ? 'selected' : ''}>متأخر</option>
+                        </select>
+                        <button class="btn btn-sm btn-outline-danger" title="حذف السجل" onclick="deleteRecordEntry('${r.studentId}','${r.date}','${esc(r.name)}')">
+                          <i class="fa-solid fa-trash"></i>
+                        </button>
+                      </div>
+                    </td>
+                  ` : ''}
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    async function deleteRecordEntry(studentId, date, studentName = '') {
+      if (!requireControl()) return;
+      const target = records.find(x => x.studentId === studentId && x.date === date);
+      if (!target) return;
+      const recId = target.id || `${date}_${studentId}`;
+      if (!confirm(`هل تريدين حذف سجل (${studentName || studentId}) بتاريخ ${date} نهائياً؟`)) return;
+
+      records = records.filter(x => !(x.studentId === studentId && x.date === date));
+      saveLocalCache();
+      if (typeof window.cloudDeleteRecord === 'function') {
+        await window.cloudDeleteRecord(studentId, date);
+      }
+      refreshCurrentView();
+    }
+
+    function renderCategory(status) {
+      let targetId = status === 'حاضر' ? 'presentDate' : status === 'غائب' ? 'absentDate' : 'lateDate';
+      let d = $(targetId).value || today();
+      let arr = records.filter(r => r.status === status && r.date === d).sort((a, b) => a.className.localeCompare(b.className, 'ar') || a.name.localeCompare(b.name, 'ar'));
+      let containerId = status === 'حاضر' ? 'presentTable' : status === 'غائب' ? 'absentTable' : 'lateTable';
+      $(containerId).innerHTML = tableHTML(arr, true);
+    }
+
+    async function changeStatus(id, date, status) {
+      if (!requireControl()) {
+        renderAll();
+        return;
+      }
+      let r = records.find(x => x.studentId === id && x.date === date);
+      if (!r) return;
+      if (!confirm(`تأكيد تغيير حالة الطالب إلى (${status})؟`)) {
+        renderAll();
+        return;
+      }
+      r.id = `${date}_${id}`;
+      r.status = status;
+      r.time = tripoliTime();
+      r.updatedAt = new Date().toISOString();
+      records = records.filter(x => x === r || !(x.studentId === id && x.date === date));
+      saveLocalCache();
+      if (typeof window.cloudSaveRecord !== 'function') alert('تم تعديل الحالة محلياً، لكن خدمة السحابة غير جاهزة للمزامنة.');
+      else {
+        try { await window.cloudSaveRecord(r); }
+        catch (err) { alert('تم تعديل الحالة محلياً، لكن فشلت المزامنة السحابية.'); console.error(err); }
+      }
+      renderAll();
+      renderCategory(status);
+      dashboard();
+    }
+
+    function renderAll() {
+      let d = $('allDate').value;
+      let arr = records.filter(r => !d || r.date === d).sort((a, b) => b.date.localeCompare(a.date) || a.className.localeCompare(b.className, 'ar') || a.name.localeCompare(b.name, 'ar'));
+      $('allTable').innerHTML = tableHTML(arr, true);
+    }
+
+    function downloadExcelSheet(rows, sheetName, fileName) {
+      if (!rows || !rows.length) {
+        alert('لا توجد بيانات لتصديرها.');
+        return;
+      }
+      if (typeof XLSX === 'undefined') {
+        alert('تعذر تحميل مكتبة Excel. تحققي من اتصال الإنترنت.');
+        return;
+      }
+
+      const wb = XLSX.utils.book_new();
+      const ws = XLSX.utils.aoa_to_sheet(rows);
+      ws['!views'] = [{ rightToLeft: true }];
+
+      const colWidths = rows[0].map((_, colIdx) => {
+        let maxLen = 10;
+        rows.forEach(row => {
+          const val = String(row[colIdx] ?? '');
+          if (val.length > maxLen) maxLen = val.length;
+        });
+        return { wch: Math.min(Math.max(maxLen + 5, 12), 45) };
+      });
+      ws['!cols'] = colWidths;
+
+      const safeSheetName = String(sheetName || 'البيانات').replace(/[\\/?*[\]:]/g, '').slice(0, 31) || 'البيانات';
+      XLSX.utils.book_append_sheet(wb, ws, safeSheetName);
+      XLSX.writeFile(wb, fileName);
+    }
+
+    function formatRecordRows(arr) {
+      return [
+        ['#', 'اسم الطالب', 'الصف', 'الشعبة', 'رقم المقعد', 'هاتف ولي الأمر', 'التاريخ', 'الوقت', 'الحالة'],
+        ...arr.map((r, idx) => [
+          idx + 1,
+          r.name || '',
+          r.className || '',
+          r.section || '-',
+          r.seat || '-',
+          r.phone || '-',
+          r.date || '',
+          r.time || '-',
+          r.status || ''
+        ])
+      ];
+    }
+
+    function exportCategoryExcel(status, dateInputId, prefix) {
+      let d = $(dateInputId)?.value || today();
+      let arr = records
+        .filter(r => r.status === status && r.date === d)
+        .sort((a, b) => gradeNum(a.className) - gradeNum(b.className) || sortArabic(a.section, b.section) || sortArabic(a.name, b.name));
+
+      if (!arr.length) {
+        alert(`لا توجد سجلات (${status}) بتاريخ ${d} لتصديرها.`);
+        return;
+      }
+      downloadExcelSheet(formatRecordRows(arr), status, `${prefix}_${d}.xlsx`);
+    }
+
+    function exportAllExcel() {
+      let d = $('allDate')?.value;
+      let arr = records
+        .filter(r => !d || r.date === d)
+        .sort((a, b) => b.date.localeCompare(a.date) || gradeNum(a.className) - gradeNum(b.className) || sortArabic(a.name, b.name));
+
+      if (!arr.length) {
+        alert('لا توجد سجلات لتصديرها.');
+        return;
+      }
+      const suffix = d ? `_${d}` : '_الكامل';
+      downloadExcelSheet(formatRecordRows(arr), 'السجل الشامل', `السجل_الشامل${suffix}.xlsx`);
+    }
+
+    function downloadStudentsExcel() {
+      if (!students.length) {
+        alert('لا يوجد طلاب لتصدير قائمتهم.');
+        return;
+      }
+      const sorted = students.slice().sort((a, b) => gradeNum(a.className) - gradeNum(b.className) || sortArabic(a.section, b.section) || sortArabic(a.name, b.name));
+      const rows = [
+        ['#', 'اسم الطالب', 'الصف', 'الشعبة', 'رقم المقعد', 'هاتف ولي الأمر', 'رمز QR'],
+        ...sorted.map((s, idx) => [
+          idx + 1,
+          s.name || '',
+          s.className || '',
+          s.section || '-',
+          s.seat || '-',
+          s.phone || '-',
+          s.id || ''
+        ])
+      ];
+      downloadExcelSheet(rows, 'قائمة الطلاب', `قائمة_طلاب_${today()}.xlsx`);
+    }
+
+    function gradeNum(v) {
+      let t = String(v).trim();
+      if (t === 'الروضة') return -2;
+      if (t === 'التمهيدي') return -1;
+      if (t === 'أولى ثانوي' || t === 'الأول ثانوي') return 21;
+      if (t === 'ثاني ثانوي' || t === 'الثاني ثانوي') return 22;
+      if (t === 'ثالث ثانوي' || t === 'الثالث ثانوي') return 23;
+      if (t.includes('ثانوي')) return 20;
+      let n = t.match(/[0-9٠-٩]+/);
+      if (n) {
+        let x = n[0].replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c));
+        return parseInt(x, 10);
+      }
+      let words = ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع', 'الثامن', 'التاسع', 'العاشر', 'الحادي عشر', 'الثاني عشر'];
+      for (let i = 0; i < words.length; i++) {
+        if (t.includes(words[i])) return i + 1;
+      }
+      return 999;
+    }
+
+    function sortGrades(a, b) {
+      return gradeNum(a) - gradeNum(b) || a.localeCompare(b, 'ar');
+    }
+
+    function sortArabic(a, b) {
+      return String(a || '').localeCompare(String(b || ''), 'ar');
+    }
+
+    function fillReportGrades() {
+      let grades = [...new Set(students.map(s => s.className).filter(Boolean))].sort(sortGrades);
+      let oldReport = $('reportGrade').value, oldCards = $('cardsClass').value;
+      let oldSectionGrade = $('sectionGrade')?.value || '';
+      const gradeOptions = grades.map(g => `<option value="${esc(g)}">${esc(g)}</option>`).join('');
+      $('reportGrade').innerHTML = '<option value="">اختاري الصف...</option>' + gradeOptions;
+      $('sectionGrade').innerHTML = '<option value="">اختاري الصف...</option>' + gradeOptions;
+      $('cardsClass').innerHTML = '<option value="">جميع الصفوف</option>' + gradeOptions;
+      if (grades.includes(oldReport)) $('reportGrade').value = oldReport;
+      if (grades.includes(oldSectionGrade)) $('sectionGrade').value = oldSectionGrade;
+      if (grades.includes(oldCards)) $('cardsClass').value = oldCards;
+      fillReportSections();
+    }
+
+    function fillReportSections() {
+      const grade = $('sectionGrade')?.value || '';
+      const select = $('reportSection');
+      if (!select) return;
+      const previous = select.value;
+      if (!grade) {
+        select.innerHTML = '<option value="">اختاري الصف أولاً</option>';
+        return;
+      }
+      const sections = [...new Set(students.filter(st => st.className === grade).map(st => st.section || 'بدون شعبة'))].sort(sortArabic);
+      select.innerHTML = '<option value="">اختاري الشعبة...</option>' + sections.map(sec => `<option value="${esc(sec)}">${esc(sec)}</option>`).join('');
+      if (sections.includes(previous)) select.value = previous;
+    }
+
+    function toggleReportGrade() {
+      $('gradePickerWrap').classList.toggle('hidden', $('reportType').value === 'all');
+    }
+
+    function generateMonthlyReport() {
+      let month = $('reportMonth').value || today().slice(0, 7);
+      let type = $('reportType').value;
+      let selected = $('reportGrade').value;
+      const studentById = new Map(students.map(s => [s.id, s]));
+      let monthRecords = dedupeAttendance(records.filter(r => r.date?.startsWith(month))).map(r => {
+        const current = studentById.get(r.studentId);
+        return current ? {
+          ...r, name: current.name, className: current.className,
+          section: current.section || '', seat: current.seat || '', phone: current.phone || ''
+        } : r;
+      });
+      let grades = [...new Set([...students.map(s => s.className), ...monthRecords.map(r => r.className)].filter(Boolean))].sort(sortGrades);
+
+      if (type === 'single') {
+        if (!selected) {
+          $('monthlyReport').innerHTML = '<div class="empty">يرجى اختيار الصف الدراسي أولاً.</div>';
+          return;
+        }
+        grades = grades.filter(g => g === selected);
+      }
+
+      let html = `<div class="report-header text-center mb-4">
+        <h3 class="fw-bold">${esc(schoolName)}</h3>
+        <h5>التقرير الشهري التجميعي للحضور والغياب والتأخير</h5>
+        <div class="text-muted">الشهر: ${esc(month)}</div>
+      </div>`;
+
+      if (!grades.length) html += '<div class="empty">لا توجد بيانات مسجلة لهذا الشهر.</div>';
+      if (type === 'all' && grades.length) {
+        const totalPresent = monthRecords.filter(r => r.status === 'حاضر').length;
+        const totalAbsent = monthRecords.filter(r => r.status === 'غائب').length;
+        const totalLate = monthRecords.filter(r => r.status === 'متأخر').length;
+        html += `<div class="alert alert-primary text-center fw-bold">إجمالي المدرسة لهذا الشهر: حضور ${totalPresent} | غياب ${totalAbsent} | تأخير ${totalLate}</div>`;
+      }
+
+      grades.forEach((grade, idx) => {
+        let classStudents = students.filter(s => s.className === grade).sort((a, b) => sortArabic(a.section, b.section) || sortArabic(a.name, b.name));
+        let gradeRecs = monthRecords.filter(r => r.className === grade);
+        let sections = [...new Set([...classStudents.map(s => s.section || 'بدون شعبة'), ...gradeRecs.map(r => r.section || 'بدون شعبة')])].sort(sortArabic);
+        let p = gradeRecs.filter(r => r.status === 'حاضر').length, a = gradeRecs.filter(r => r.status === 'غائب').length, l = gradeRecs.filter(r => r.status === 'متأخر').length;
+
+        html += `<div class="report-grade ${idx > 0 ? 'force-page' : ''}">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h5 class="m-0">${esc(grade)}</h5>
+            <div class="small fw-bold">إجمالي الشهر: <span class="text-success me-2">حاضر: ${p}</span> | <span class="text-danger me-2">غائب: ${a}</span> | <span class="text-warning">متأخر: ${l}</span></div>
+          </div>`;
+
+        sections.forEach(sec => {
+          let list = classStudents.filter(s => (s.section || 'بدون شعبة') === sec);
+          let secRecords = gradeRecs.filter(r => (r.section || 'بدون شعبة') === sec);
+          let allIds = new Set([...list.map(s => s.id), ...secRecords.map(r => r.studentId)]);
+          let rows = [...allIds].map(id => {
+            let s = list.find(x => x.id === id), rs = secRecords.filter(x => x.studentId === id);
+            return {
+              name: s?.name || rs[0]?.name || 'طالب غير معروف',
+              seat: s?.seat || rs[0]?.seat || '',
+              p: rs.filter(x => x.status === 'حاضر').length,
+              a: rs.filter(x => x.status === 'غائب').length,
+              l: rs.filter(x => x.status === 'متأخر').length
+            };
+          }).sort((x, y) => sortArabic(x.name, y.name));
+
+          html += `<h6 class="mt-3 text-secondary">الشعبة: ${esc(sec)}</h6>
+          <div class="table-responsive">
+            <table class="table table-bordered align-middle">
+              <thead>
+                <tr>
+                  <th style="width:40px">#</th>
+                  <th>اسم الطالب</th>
+                  <th style="width:100px">رقم المقعد</th>
+                  <th style="width:130px" class="text-success">أيام الحضور</th>
+                  <th style="width:130px" class="text-danger">أيام الغياب</th>
+                  <th style="width:130px" class="text-warning">مرات التأخير</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.length ? rows.map((r, i) => `
+                  <tr>
+                    <td>${i + 1}</td>
+                    <td class="fw-bold">${esc(r.name)}</td>
+                    <td>${esc(r.seat || '-')}</td>
+                    <td class="fw-bold text-success">${r.p}</td>
+                    <td class="fw-bold text-danger">${r.a}</td>
+                    <td class="fw-bold text-warning">${r.l}</td>
+                  </tr>
+                `).join('') : '<tr><td colspan="6" class="text-center text-muted">لا توجد بيانات لهذا الصف.</td></tr>'}
+              </tbody>
+            </table>
+          </div>`;
+        });
+        html += '</div>';
+      });
+
+      $('monthlyReport').innerHTML = html;
+    }
+
+    function generateSectionStudentReport() {
+      const month = $('reportMonth').value || today().slice(0, 7);
+      const grade = $('sectionGrade').value;
+      const section = $('reportSection').value;
+      if (!grade) return alert('اختاري الصف الدراسي أولاً.');
+      if (!section) return alert('اختاري الشعبة أولاً.');
+
+      const [year, monthNumber] = month.split('-').map(Number);
+      const daysInMonth = new Date(year, monthNumber, 0).getDate();
+      const studentList = students
+        .filter(st => st.className === grade && (st.section || 'بدون شعبة') === section)
+        .sort((a, b) => sortArabic(a.name, b.name));
+      if (!studentList.length) {
+        $('monthlyReport').innerHTML = '<div class="empty">لا يوجد طلاب مسجلون في هذه الشعبة.</div>';
+        return;
+      }
+
+      const monthRecords = dedupeAttendance(records.filter(r => r.date?.startsWith(month)));
+      const byStudentDay = new Map();
+      monthRecords.forEach(r => byStudentDay.set(`${r.studentId}__${r.date}`, r));
+      const weekday = date => new Intl.DateTimeFormat('ar-LY', { weekday: 'long', timeZone: 'UTC' })
+        .format(new Date(`${date}T12:00:00Z`));
+
+      let html = '';
+      studentList.forEach((student, index) => {
+        const daily = [];
+        let present = 0, absent = 0, late = 0, unrecorded = 0;
+        for (let day = 1; day <= daysInMonth; day++) {
+          const date = `${month}-${String(day).padStart(2, '0')}`;
+          const rec = byStudentDay.get(`${student.id}__${date}`);
+          const status = rec?.status || 'لا يوجد تسجيل';
+          if (status === 'حاضر') present++;
+          else if (status === 'غائب') absent++;
+          else if (status === 'متأخر') late++;
+          else unrecorded++;
+          daily.push({ date, dayName: weekday(date), status });
+        }
+        const dailyRows = daily.map(item => {
+          const cls = item.status === 'حاضر' ? 'text-success fw-bold' : item.status === 'غائب' ? 'text-danger fw-bold' : item.status === 'متأخر' ? 'text-warning fw-bold' : 'text-muted';
+          return `<tr><td>${esc(item.date)}</td><td>${esc(item.dayName)}</td><td class="${cls}">${esc(item.status)}</td></tr>`;
+        }).join('');
+        html += `<article class="student-month-page">\n          <div class="text-center mb-3">\n            <h3 class="fw-bold">${esc(schoolName)}</h3>\n            <h4 class="fw-bold">كشف الحضور والغياب والتأخير الشهري</h4>\n            <div>الشهر: ${esc(month)} | الصف: ${esc(grade)} | الشعبة: ${esc(section)}</div>\n          </div>\n          <div class="d-flex justify-content-between flex-wrap gap-2 border rounded p-2 mb-3">\n            <strong>اسم الطالب: ${esc(student.name)}</strong>\n            <span>رقم المقعد: ${esc(student.seat || '-')}</span>\n            <span>رقم الطالب: ${esc(student.id)}</span>\n          </div>\n          <div class="table-responsive">\n            <table class="table table-bordered table-sm align-middle text-center">\n              <thead class="table-light"><tr><th style="width:15%">التاريخ</th><th style="width:25%">اليوم</th><th>الحالة</th></tr></thead>\n              <tbody>${dailyRows}</tbody>\n            </table>\n          </div>\n          <div class="row g-2 text-center mt-2">\n            <div class="col-3"><div class="border rounded p-2"><strong class="text-success d-block">${present}</strong><small>حضور</small></div></div>\n            <div class="col-3"><div class="border rounded p-2"><strong class="text-danger d-block">${absent}</strong><small>غياب</small></div></div>\n            <div class="col-3"><div class="border rounded p-2"><strong class="text-warning d-block">${late}</strong><small>تأخير</small></div></div>\n            <div class="col-3"><div class="border rounded p-2"><strong class="d-block">${unrecorded}</strong><small>بدون تسجيل</small></div></div>\n          </div>\n          <div class="text-muted small mt-3 text-center">صفحة ${index + 1} من ${studentList.length}</div>\n        </article>`;
+      });
+      $('monthlyReport').innerHTML = html;
+      document.body.classList.add('print-student-monthly');
+      window.print();
+      setTimeout(() => document.body.classList.remove('print-student-monthly'), 700);
+    }
+
+    function printMonthlyReport() {
+      if (!$('monthlyReport').innerText.trim() || $('monthlyReport').innerText.includes('حدد الشهر')) generateMonthlyReport();
+      document.body.classList.add('print-monthly');
+      window.print();
+      setTimeout(() => document.body.classList.remove('print-monthly'), 500);
+    }
+
+    async function approveDailyAbsences() {
+      if (!requireControl()) return;
+      let d = $('closeDate').value;
+      if (!d) return alert('يرجى اختيار التاريخ أولاً.');
+      if (d > today()) return alert('لا يمكن اعتماد الغياب لتاريخ في المستقبل.');
+
+      records = dedupeAttendance(records);
+      let missing = students.filter(s => !records.some(r => r.studentId === s.id && r.date === d));
+      if (!missing.length) return alert('جميع الطلاب لديهم حالات مسجلة في هذا التاريخ بالفعل.');
+
+      if (!confirm(`سيتم إدراج عدد (${missing.length}) طالب كـ "غائب" بتاريخ ${d}. هل تريدين المتابعة؟`)) return;
+
+      const added = missing.map(s => ({
+        id: `${d}_${s.id}`,
+        studentId: s.id,
+        name: s.name,
+        className: s.className,
+        section: s.section || '',
+        seat: s.seat || '',
+        phone: s.phone || '',
+        date: d,
+        time: 'اعتماد بنهاية الدوام',
+        status: 'غائب'
+      }));
+
+      records.push(...added);
+      saveLocalCache();
+      let cloudError = null;
+      if (typeof window.cloudSaveRecordsBatch === 'function') {
+        try { await window.cloudSaveRecordsBatch(added); }
+        catch (err) { cloudError = err; }
+      }
+      const stillMissing = students.filter(st => !records.some(r => r.studentId === st.id && r.date === d));
+      if (cloudError || stillMissing.length) {
+        const names = (stillMissing.length ? stillMissing : missing).map(st => st.name).join('، ');
+        alert(`تمت إضافة ${added.length - stillMissing.length} حالة محلياً. تعذّر تأكيد ${stillMissing.length || missing.length} حالة سحابياً. الأسماء: ${names}\nتحققي من الاتصال ثم أعيدي المزامنة.`);
+      } else {
+        alert(`تم بنجاح اعتماد غياب ${added.length} طالب.`);
+      }
+      generateMonthlyReport();
+      dashboard();
+    }
+
+    function printCards() {
+      document.body.classList.add('print-cards');
+      window.print();
+      setTimeout(() => document.body.classList.remove('print-cards'), 500);
+    }
+
+    function renderCards() {
+      fillReportGrades();
+      let cls = $('cardsClass').value;
+      let arr = students.filter(s => !cls || s.className === cls);
+
+      $('cardsGrid').innerHTML = arr.length ? arr.map(s => `
+        <div class="student-card">
+          <div class="card-header-title"><i class="fa-solid fa-school me-1"></i> ${esc(schoolName)}</div>
+          <div class="st-name">${esc(s.name)}</div>
+          <div class="st-info">${esc(s.className)} - الشعبة (${esc(s.section || 'أ')})</div>
+          <div class="qr" id="qr-${s.id.replace(/[^a-zA-Z0-9_-]/g, '')}"></div>
+          <div class="small fw-bold">مقعد: ${esc(s.seat || '-')}</div>
+          <small class="text-muted" style="font-size:10px">${esc(s.id)}</small>
+        </div>
+      `).join('') : '<div class="empty">لا يوجد طلاب لإنشاء بطاقات لهم.</div>';
+
+      if (typeof QRCode !== 'undefined') {
+        arr.forEach(s => {
+          let id = 'qr-' + s.id.replace(/[^a-zA-Z0-9_-]/g, '');
+          let el = $(id);
+          if (el) {
+            el.innerHTML = '';
+            new QRCode(el, { text: s.id, width: 110, height: 110, correctLevel: QRCode.CorrectLevel.M });
+          }
+        });
+      }
+    }
+
+    async function saveSettings() {
+      if (!requireControl()) return;
+       schoolName = $('schoolNameInput').value.trim() || 'مدرسة الريف الجديد للتعليم الخاص';
+    timeStartSetting = $('timeStart').value || '07:30';
+    timeLateSetting = $('timeLate').value || '08:15';
+    schoolTimeZone = 'Africa/Tripoli';
+    saveLocalCache();
+    let cloudSaved = true;
+    if (typeof window.cloudSaveMeta !== 'function') cloudSaved = false;
+    else {
+    try { await window.cloudSaveMeta({ schoolName, timeStart: timeStartSetting, timeLate: timeLateSetting, timeZone: schoolTimeZone }); }
+
+        catch (err) { cloudSaved = false; console.error(err); }
+      }
+      $('schoolHeading').textContent = schoolName;
+      dashboard();
+      alert(cloudSaved ? 'تم حفظ الإعدادات ومزامنتها بنجاح.' : 'حُفظت الإعدادات محلياً، لكن فشلت المزامنة السحابية.');
+    }
+
+  async function clearData() {
+  if (!requireControl()) return;
+  if (!confirm('تأكيد مسح سجلات الحضور والغياب والتأخير فقط؟ (ستبقى بيانات الطلاب محفوظة)')) return;
+  if (typeof window.cloudClearAll !== 'function') { alert('خدمة السحابة غير جاهزة؛ لم يتم مسح السجلات.'); return; }
+  try { await window.cloudClearAll(); }
+  catch (err) { alert('تعذّر مسح السجلات من السحابة؛ لم يتم مسح النسخة المحلية. تحققي من الاتصال والصلاحيات.'); return; }
+  records = [];
+  saveLocalCache();
+  renderStudents();
+  dashboard();
+  alert('تم مسح سجلات الحضور والغياب والتأخير بنجاح، وبقيت بيانات الطلاب محفوظة.');
+}
+
+
+    function backupData() {
+      let data = { schoolName, timeStartSetting, timeLateSetting, timeZone: schoolTimeZone, students, records, version: 2 };
+      let blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      let url = URL.createObjectURL(blob);
+      let a = document.createElement('a');
+      a.href = url;
+      a.download = 'backup_attendance_alreef_' + today() + '.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function restoreData(e) {
+      if (!requireControl()) { e.target.value = ''; return; }
+      const f = e.target.files[0];
+      if (!f) return;
+      const rd = new FileReader();
+      rd.onload = async () => {
+        let d;
+        try {
+          d = JSON.parse(rd.result);
+          if (!Array.isArray(d.students) || !Array.isArray(d.records)) throw new Error('invalid backup');
+        } catch (err) {
+          alert('ملف النسخة الاحتياطية غير صالح أو تالف.');
+          return;
+        }
+        if (!confirm('سيتم استبدال البيانات الحالية بالنسخة الاحتياطية. هل تريدين الاستمرار؟')) return;
+        const nextSchoolName = d.schoolName || schoolName;
+        const nextStartTime = d.timeStartSetting || timeStartSetting;
+        const nextLateTime = d.timeLateSetting || timeLateSetting;
+        const nextTimeZone = d.timeZone || schoolTimeZone;
+        const nextStudents = d.students;
+        const nextRecords = dedupeAttendance(d.records);
+        try {
+          if (typeof window.cloudRestoreAll === 'function') {
+            await window.cloudRestoreAll({ schoolName: nextSchoolName, timeLate: nextLateTime, timeZone: nextTimeZone, students: nextStudents, records: nextRecords });
+          }
+        } catch (err) {
+          console.error('Cloud restore failed:', err);
+          alert('فشلت الاستعادة السحابية؛ لم يتم استبدال البيانات المحلية. تحققي من الاتصال والصلاحيات ثم أعيدي المحاولة.');
+          return;
+        }
+        students = nextStudents;
+        records = nextRecords;
+        schoolName = nextSchoolName;
+        timeStartSetting = nextStartTime;
+        timeLateSetting = nextLateTime;
+        schoolTimeZone = nextTimeZone;
+        saveLocalCache();
+        dashboard();
+        renderStudents();
+        refreshCurrentView();
+        alert(typeof window.cloudRestoreAll === 'function'
+          ? 'تمت استعادة النسخة الاحتياطية محلياً وسحابياً بنجاح.'
+          : 'تمت الاستعادة محلياً فقط؛ لم تتوفر مزامنة سحابية في هذه الجلسة.');
+      };
+      rd.readAsText(f);
+      e.target.value = '';
+    }
+
+    ['presentDate', 'absentDate', 'lateDate', 'closeDate'].forEach(id => $(id).value = today());
+    $('allDate').value = '';
+    $('reportMonth').value = today().slice(0, 7);
+    dashboard();
+    renderStudents();
+    fillReportGrades();
+    toggleReportGrade();
+    applyRoleVisibility();
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore, collection, doc, setDoc, deleteDoc, writeBatch, onSnapshot, getDocs, query, where
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDecrVImozMeXnPVXw-fdcOwfPis1EfTfI",
+      authDomain: "alreef-attendance.firebaseapp.com",
+      projectId: "alreef-attendance",
+      storageBucket: "alreef-attendance.firebasestorage.app",
+      messagingSenderId: "485197076593",
+      appId: "1:485197076593:web:509717464e4406f9ece3d0",
+      measurementId: "G-3X89NPZR18"
+    };
+
+    const ADMIN_ACCESS_KEY = "REEF_CTRL_2026";
+    const MAX_CONTROL_DEVICES = 3;
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const studentsCol = collection(db, "alreef_students");
+    const recordsCol  = collection(db, "alreef_records");
+    const metaDoc     = doc(db, "alreef_meta", "config");
+    const devicesCol  = collection(db, "alreef_control_devices");
+
+    let deviceId = localStorage.getItem("alreef_device_id");
+    if (!deviceId) {
+      deviceId = "DEV-" + Math.random().toString(36).slice(2, 10).toUpperCase();
+      localStorage.setItem("alreef_device_id", deviceId);
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const hasAdminParam = urlParams.has("admin");
+    const keyFromUrl = urlParams.get("admin");
+
+    let canControl = hasAdminParam
+      ? (keyFromUrl === ADMIN_ACCESS_KEY && localStorage.getItem("alreef_can_control") === "true")
+      : false;
+    localStorage.setItem("alreef_can_control", String(canControl));
+
+    let approvedDevices = [];
+
+    function renderRoleBadge() {
+      let badge = document.getElementById("modeBadge");
+      if (!badge) {
+        badge = document.createElement("span");
+        badge.id = "modeBadge";
+        document.querySelector(".topbar .toolbar")?.prepend(badge);
+      }
+      if (canControl) {
+        badge.className = "badge rounded-pill text-bg-success";
+        badge.innerHTML = `<i class="fa-solid fa-shield-halved"></i> تحكّم (${approvedDevices.length}/${MAX_CONTROL_DEVICES})`;
+      } else {
+        badge.className = "badge rounded-pill text-bg-secondary";
+        badge.innerHTML = `<i class="fa-solid fa-eye"></i> مشاهدة فقط`;
+      }
+    }
+
+    async function removeApprovedDevice(targetDeviceId) {
+      if (!canControl) return;
+      if (!confirm(`هل تريدين إزالة الجهاز (${targetDeviceId}) من قائمة التحكّم؟`)) return;
+      await deleteDoc(doc(devicesCol, targetDeviceId));
+      if (targetDeviceId === deviceId) {
+        canControl = false;
+        localStorage.setItem("alreef_can_control", "false");
+      }
+      renderRoleBadge();
+      if (typeof refreshCurrentView === "function") refreshCurrentView();
+    }
+
+    window.renderDevicesAdmin = function() {
+      const listEl = document.getElementById("approvedDevicesList");
+      const counterEl = document.getElementById("devicesCounter");
+      if (counterEl) counterEl.textContent = `${approvedDevices.length} / ${MAX_CONTROL_DEVICES}`;
+      if (!listEl) return;
+
+      if (!approvedDevices.length) {
+        listEl.innerHTML = '<div class="text-muted">لا توجد أجهزة مسجّلة للتحكّم حالياً.</div>';
+        return;
+      }
+
+      listEl.innerHTML = `
+        <div class="table-responsive">
+          <table class="table table-sm table-bordered align-middle mb-0">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>معرّف الجهاز</th>
+                <th>تاريخ التفعيل</th>
+                <th>إجراء</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${approvedDevices.map((d, idx) => `
+                <tr>
+                  <td>${idx + 1}</td>
+                  <td><code>${esc(d.id)}</code> ${d.id === deviceId ? '<span class="badge text-bg-primary">هذا الجهاز</span>' : ''}</td>
+                  <td>${esc(d.activatedAt ? new Date(d.activatedAt).toLocaleString('ar-LY') : '-')}</td>
+                  <td>
+                    <button class="btn btn-sm btn-outline-danger" onclick="removeApprovedDevice('${esc(d.id)}')">
+                      <i class="fa-solid fa-trash"></i> إزالة
+                    </button>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    };
+
+    window.removeApprovedDevice = removeApprovedDevice;
+
+    async function tryActivateControl() {
+      if (!hasAdminParam) return;
+      if (keyFromUrl !== ADMIN_ACCESS_KEY) {
+        canControl = false;
+        localStorage.setItem("alreef_can_control", "false");
+        renderRoleBadge();
+        return;
+      }
+
+      const alreadyApproved = approvedDevices.some(d => d.id === deviceId);
+      if (alreadyApproved) {
+        canControl = true;
+        localStorage.setItem("alreef_can_control", "true");
+        renderRoleBadge();
+        if (typeof refreshCurrentView === "function") refreshCurrentView();
+        return;
+      }
+
+      if (approvedDevices.length >= MAX_CONTROL_DEVICES) {
+        canControl = false;
+        localStorage.setItem("alreef_can_control", "false");
+        renderRoleBadge();
+        alert(`تم بلوغ الحد الأقصى لأجهزة التحكّم (${MAX_CONTROL_DEVICES} أجهزة). يمكنكِ إزالة جهاز من الإعدادات لإتاحة مقعد جديد.`);
+        return;
+      }
+
+      await setDoc(doc(devicesCol, deviceId), {
+        deviceId,
+        activatedAt: new Date().toISOString()
+      });
+      canControl = true;
+      localStorage.setItem("alreef_can_control", "true");
+      renderRoleBadge();
+      if (typeof refreshCurrentView === "function") refreshCurrentView();
+      alert("تم تفعيل وضع التحكّم على هذا الجهاز بنجاح.");
+    }
+
+    onSnapshot(devicesCol, snap => {
+      approvedDevices = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      const isListed = approvedDevices.some(d => d.id === deviceId);
+      canControl = hasAdminParam && (keyFromUrl === ADMIN_ACCESS_KEY) && isListed;
+      localStorage.setItem("alreef_can_control", String(canControl));
+      tryActivateControl().catch(err => {
+        canControl = false;
+        localStorage.setItem('alreef_can_control', 'false');
+        console.error('Control activation failed:', err);
+        renderRoleBadge();
+      });
+      renderRoleBadge();
+      if (typeof refreshCurrentView === "function") refreshCurrentView();
+    });
+
+    onSnapshot(studentsCol, snap => {
+      students = snap.docs.map(d => d.data());
+      localStorage.setItem("school_students", JSON.stringify(students));
+      if (typeof refreshCurrentView === "function") refreshCurrentView();
+    });
+
+    onSnapshot(recordsCol, snap => {
+      records = dedupeAttendance(snap.docs.map(d => d.data()));
+      localStorage.setItem("school_records", JSON.stringify(records));
+      if (typeof refreshCurrentView === "function") refreshCurrentView();
+    });
+
+    onSnapshot(metaDoc, snap => {
+      if (snap.exists()) {
+        const m = snap.data();
+        if (m.schoolName) {
+          schoolName = m.schoolName;
+          localStorage.setItem("school_name", schoolName);
+        }
+                if (m.timeStart) {
+          timeStartSetting = m.timeStart;
+          localStorage.setItem("school_time_start", timeStartSetting);
+        }
+
+        if (m.timeLate) {
+          timeLateSetting = m.timeLate;
+          localStorage.setItem("school_time_late", timeLateSetting);
+        }
+        if (m.timeZone && isValidTimeZone(m.timeZone)) {
+          schoolTimeZone = m.timeZone;
+          localStorage.setItem('school_time_zone', schoolTimeZone);
+        }
+        if (typeof refreshCurrentView === "function") refreshCurrentView();
+      }
+    });
+
+    window.cloudSaveStudent = async function(studentObj) {
+      if (!canControl) throw new Error('الجهاز غير مخوّل بحفظ بيانات الطلاب');
+      await setDoc(doc(studentsCol, studentObj.id), studentObj);
+      // Update history under the student's current class and collapse legacy duplicates to one canonical document per day.
+      const snap = await getDocs(query(recordsCol, where('studentId', '==', studentObj.id)));
+      const sourceDocs = snap.docs;
+      const uniqueRecords = dedupeAttendance(sourceDocs.map(d => ({ ...d.data(), id: d.id })));
+      const canonicalIds = new Set(uniqueRecords.map(r => `${r.date}_${studentObj.id}`));
+      const ops = [];
+      for (const r of uniqueRecords) {
+        const id = `${r.date}_${studentObj.id}`;
+        ops.push({ type: 'set', ref: doc(recordsCol, id), data: {
+          ...r, id, studentId: studentObj.id, name: studentObj.name,
+          className: studentObj.className, section: studentObj.section || '',
+          seat: studentObj.seat || '', phone: studentObj.phone || ''
+        }});
+      }
+      for (const d of sourceDocs) {
+        const logicalId = `${d.data().date}_${studentObj.id}`;
+        if (d.id !== logicalId && canonicalIds.has(logicalId)) ops.push({ type: 'delete', ref: d.ref });
+      }
+      for (let i = 0; i < ops.length; i += 450) {
+        const batch = writeBatch(db);
+        ops.slice(i, i + 450).forEach(op => op.type === 'delete' ? batch.delete(op.ref) : batch.set(op.ref, op.data));
+        await batch.commit();
+      }
+    };
+
+    window.cloudDeleteStudent = async function(studentId) {
+      if (!canControl) return;
+      await deleteDoc(doc(studentsCol, studentId));
+    };
+
+    window.cloudSaveRecord = async function(recordObj) {
+      if (!canControl) return;
+      const recId = `${recordObj.date}_${recordObj.studentId}`;
+      const snap = await getDocs(query(recordsCol, where('studentId', '==', recordObj.studentId)));
+      const duplicates = snap.docs.filter(d => d.data().date === recordObj.date && d.id !== recId);
+      for (let i = 0; i < duplicates.length; i += 450) {
+        const batch = writeBatch(db);
+        duplicates.slice(i, i + 450).forEach(d => batch.delete(d.ref));
+        await batch.commit();
+      }
+      recordObj.id = recId;
+      await setDoc(doc(recordsCol, recId), recordObj);
+    };
+
+    window.cloudDeleteRecord = async function(studentId, date) {
+      if (!canControl || !studentId || !date) return;
+      const snap = await getDocs(query(recordsCol, where('studentId', '==', studentId)));
+      const refs = snap.docs.filter(d => d.data().date === date).map(d => d.ref);
+      // Also remove the canonical ID in case a legacy document omitted studentId.
+      refs.push(doc(recordsCol, `${date}_${studentId}`));
+      const unique = new Map(refs.map(ref => [ref.path, ref]));
+      const all = [...unique.values()];
+      for (let i = 0; i < all.length; i += 450) {
+        const batch = writeBatch(db);
+        all.slice(i, i + 450).forEach(ref => batch.delete(ref));
+        await batch.commit();
+      }
+    };
+
+    window.cloudDeleteRecordsBatch = async function(recIds) {
+      if (!canControl || !Array.isArray(recIds) || !recIds.length) return;
+      for (let i = 0; i < recIds.length; i += 450) {
+        const batch = writeBatch(db);
+        recIds.slice(i, i + 450).forEach(id => batch.delete(doc(recordsCol, id)));
+        await batch.commit();
+      }
+    };
+
+    window.cloudSaveRecordsBatch = async function(list) {
+      if (!canControl || !Array.isArray(list) || !list.length) return;
+      const unique = new Map();
+      list.forEach(rec => {
+        const recId = rec.id || `${rec.date}_${rec.studentId}`;
+        unique.set(recId, { ...rec, id: recId });
+      });
+      const items = [...unique.values()];
+      for (let i = 0; i < items.length; i += 450) {
+        const batch = writeBatch(db);
+        items.slice(i, i + 450).forEach(rec => batch.set(doc(recordsCol, rec.id), rec));
+        await batch.commit();
+      }
+    };
+
+    window.cloudSaveMeta = async function(metaObj) {
+      if (!canControl) return;
+      await setDoc(metaDoc, metaObj, { merge: true });
+    };
+
+      window.cloudClearAll = async function() {
+     
+      const recordSnap = await getDocs(recordsCol);
+      const refs = recordSnap.docs.map(d => d.ref);
+      for (let i = 0; i < refs.length; i += 450) {
+        const batch = writeBatch(db);
+        refs.slice(i, i + 450).forEach(ref => batch.delete(ref));
+        await batch.commit();
+      }
+    };
+
+
+    window.cloudRestoreAll = async function(payload) {
+      if (!canControl) throw new Error('الجهاز غير مخوّل بالاستعادة السحابية');
+      const cleanStudents = Array.isArray(payload.students) ? payload.students : [];
+      const cleanRecords = dedupeAttendance(payload.records || []).map(r => ({
+        ...r, id: `${r.date}_${r.studentId}`
+      }));
+      const expectedStudentIds = new Set(cleanStudents.map(st => st.id));
+      const expectedRecordIds = new Set(cleanRecords.map(r => r.id));
+      const [oldStudents, oldRecords] = await Promise.all([getDocs(studentsCol), getDocs(recordsCol)]);
+      const staleRefs = [
+        ...oldStudents.docs.filter(d => !expectedStudentIds.has(d.id)).map(d => d.ref),
+        ...oldRecords.docs.filter(d => !expectedRecordIds.has(d.id)).map(d => d.ref)
+      ];
+      for (let i = 0; i < staleRefs.length; i += 450) {
+        const batch = writeBatch(db);
+        staleRefs.slice(i, i + 450).forEach(ref => batch.delete(ref));
+        await batch.commit();
+      }
+      await setDoc(metaDoc, { schoolName: payload.schoolName, timeLate: payload.timeLate, timeZone: payload.timeZone || 'Africa/Tripoli' }, { merge: true });
+      const ops = [
+        ...cleanStudents.map(st => ({ ref: doc(studentsCol, st.id), data: st })),
+        ...cleanRecords.map(r => ({ ref: doc(recordsCol, r.id), data: r }))
+      ];
+      for (let i = 0; i < ops.length; i += 450) {
+        const batch = writeBatch(db);
+        ops.slice(i, i + 450).forEach(op => batch.set(op.ref, op.data));
+        await batch.commit();
+      }
+    };
+
+    window.isControlDevice = () => canControl;
+    renderRoleBadge();
+  </script>
+</body>
+</html>
